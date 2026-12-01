@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { holidays, phases, sceneAsset, sceneDescription } from "./beach-calendar.mjs";
+import { holidays, phases, sceneAsset } from "./beach-calendar.mjs";
 import { eventArtwork } from "./beach-event-art.mjs";
 import { eventStagesForPhase } from "./beach-events.mjs";
 import { holidayDetails } from "./beach-holidays.mjs";
@@ -215,7 +215,6 @@ function render(phase, holiday, event, moon) {
   const values = {
     ...texture,
     ...colors,
-    TITLE: sceneDescription(phase, holiday, event, moon),
     LUMINARY: wet ? "" : luminary(phase, light, colors.LIGHT, moon),
     STARS: wet ? 0 : light.stars,
     GLINT: moonlit ? .88 * illumination : wet ? .08 : light.glint,
@@ -248,7 +247,6 @@ function render(phase, holiday, event, moon) {
     TRUNK_LIGHT: "",
     PALM_EVENT: "",
     FOREGROUND_WEATHER: "",
-    SKY_DESCRIPTION: "Two banks of clouds drift above the lagoon.",
     ...eventArtwork(event, phase)
   };
   const scene = template.replace(/{{([A-Z_]+)}}/g, (token, key) => layers[key] ?? token);

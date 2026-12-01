@@ -1,6 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="750" height="200" viewBox="0 0 900 240" role="img" aria-labelledby="title desc">
-  <title id="title">A tropical cove in the early morning light with festival pennants for the New Year. Beyond the reef, a whale spouts and then raises its tail flukes to dive.</title>
-  <desc id="desc">A palm-framed beach overlooks a volcanic island. Two banks of clouds drift above the lagoon. The lighting follows Chicago time.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="750" height="200" viewBox="0 0 900 240" role="img">
   <defs>
     <clipPath id="frame"><rect width="900" height="240" rx="20"/></clipPath>
     <linearGradient id="sky" x2="0" y2="1">

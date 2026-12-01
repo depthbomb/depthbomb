@@ -45,13 +45,14 @@ test("Celeste sees night through both daylight-saving clock changes", () => {
 test("Link can visit every scene on the calendar", async () => {
   const assets = new URL("../assets/beach/", import.meta.url);
   const expected = new Set();
+  const svgDescriptions = /<(?:title|desc)\b|aria-(?:labelledby|describedby)=/i;
   for (const holiday of holidays) {
     for (const phase of phases) {
       for (const event of [null, ...eventStagesForPhase(phase, holiday)]) {
         const asset = sceneAsset(phase, holiday, event);
         expected.add(asset);
         const scene = await readFile(new URL(`../assets/beach/${asset}`, import.meta.url), "utf8");
-        assert.ok(scene.includes(`<title id="title">${sceneDescription(phase, holiday, event)}</title>`), asset);
+        assert.doesNotMatch(scene, svgDescriptions, asset);
         assert.doesNotMatch(scene, /{{|id="bird"|href="#bird"|href="#bat"|translate\(316 145\)/);
         assert.equal(scene.includes('id="ferry"'), event?.startsWith("ferry-") ?? false, asset);
         assert.equal(scene.includes('id="floatplane"'), event?.startsWith("plane-") ?? false, asset);
@@ -74,7 +75,7 @@ test("Link can visit every scene on the calendar", async () => {
             const path = sceneAsset(phase, holiday, event, moon);
             expected.add(path);
             const night = await readFile(new URL(`../assets/beach/${path}`, import.meta.url), "utf8");
-            assert.ok(night.includes(`<title id="title">${sceneDescription(phase, holiday, event, moon)}</title>`), path);
+            assert.doesNotMatch(night, svgDescriptions, path);
             assert.doesNotMatch(night, /{{/);
           }
         }

@@ -23,7 +23,6 @@ export function rainbowArtwork(phase) {
   }).join("");
 
   return {
-    SKY_DESCRIPTION: "A retreating shower leaves a partial rainbow above the lagoon.",
     SKY_EVENT: `<defs><linearGradient id="rainbow-fade" gradientUnits="userSpaceOnUse" x1="123" y1="0" x2="397" y2="0">
         <stop stop-color="#555"/><stop offset=".23" stop-color="white"/><stop offset=".59" stop-color="#ccc"/><stop offset=".88" stop-color="black"/></linearGradient>
       <mask id="rainbow-mask" maskUnits="userSpaceOnUse" x="96" y="30" width="320" height="116"><rect x="96" y="30" width="320" height="116" fill="url(#rainbow-fade)"/></mask>
@@ -50,7 +49,6 @@ export function rainArtwork(storm) {
   const pulse = storm ? ".lightning { animation: distant-lightning 37s linear -26s infinite; }" : "";
   const flash = storm ? "@keyframes distant-lightning { 0%, 77%, 79%, 100% { opacity: 0; } 77.65% { opacity: .95; } }" : "";
   return {
-    SKY_DESCRIPTION: storm ? "A shelf of dark clouds hangs over heavy rain and occasional lightning." : "A light shower falls beneath a low bank of clouds.",
     SKY_EVENT: `<defs>
       <linearGradient id="cloud-ceiling" x2="0" y2="1">
         <stop stop-color="{{DEEP}}"/><stop offset=".75" stop-color="{{RIDGE_SHADE}}"/><stop offset="1" stop-color="{{CLOUD_SHADE}}"/>
