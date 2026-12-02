@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/night-last-quarter.svg" width="750" height="200" alt="A tropical cove under a last quarter moon with palms, a distant island and passing clouds.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/dawn-crab.svg" width="750" height="200" alt="First light over a tropical cove with palms, a distant island and passing clouds. A red shore crab scuttles across the sand.">
 </p>
 <!-- time-of-day:end -->
 
