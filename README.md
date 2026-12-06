@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/golden-hour-plane-departing.svg" width="750" height="200" alt="Golden evening light on a tropical cove with palms, a distant island and passing clouds. The floatplane climbs past the island.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/sunset.svg" width="750" height="200" alt="Sunset over a tropical cove with palms, a distant island and passing clouds.">
 </p>
 <!-- time-of-day:end -->
 
