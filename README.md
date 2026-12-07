@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/night-waning-crescent.svg" width="750" height="200" alt="A tropical cove under a waning crescent moon with palms, a distant island and passing clouds.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/dawn-party-yacht.svg" width="750" height="200" alt="First light over a tropical cove with palms, a distant island and passing clouds. A yacht lies at anchor offshore, with colored deck strobes and spotlights sweeping overhead.">
 </p>
 <!-- time-of-day:end -->
 
