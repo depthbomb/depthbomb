@@ -1,10 +1,10 @@
 // Preserve the brightness ordering of the time-of-day palette under cloud cover.
-export function overcastColors(colors, storm) {
+export function overcastColors(colors: Record<string, string>, storm: boolean) {
   const shade = storm ? .58 : .84;
   const saturation = storm ? .32 : .58;
   const tint = [.94, 1.02, 1.09];
   for (const [name, hex] of Object.entries(colors)) {
-    const rgb = hex.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16));
+    const rgb = hex.slice(1).match(/../g)!.map(channel => Number.parseInt(channel, 16));
     const grey = .21 * rgb[0] + .72 * rgb[1] + .07 * rgb[2];
     const channels = rgb.map((channel, i) => {
       const value = (grey + (channel - grey) * saturation) * shade * tint[i];
@@ -14,7 +14,7 @@ export function overcastColors(colors, storm) {
   }
 }
 
-export function rainbowArtwork(phase) {
+export function rainbowArtwork(phase: string) {
   const morning = ["sunrise", "early-morning", "morning"].includes(phase);
   const bands = ["#ef857e", "#f4ac77", "#f9dc86", "#9ad7ae", "#8fcddd", "#abb2dc", "#c2a4cc"];
   const arc = bands.map((color, i) => {
@@ -37,7 +37,7 @@ export function rainbowArtwork(phase) {
   };
 }
 
-export function rainArtwork(storm) {
+export function rainArtwork(storm: boolean) {
   const shear = storm ? .5 : .16;
   const density = storm ? 104 : 157;
   const drops = storm

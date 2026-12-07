@@ -40,7 +40,7 @@ export function whale() {
   };
 }
 
-export function coconut(falling) {
+export function coconut(falling: boolean) {
   return {
     PALM_EVENT: `<g id="${falling ? "falling-coconut" : "fallen-coconut"}" transform="translate(105 194)">
       <ellipse class="nut-shadow" cy="3.7" rx="6.7" ry="1.5" fill="{{TRUNK}}" opacity=".3"/>

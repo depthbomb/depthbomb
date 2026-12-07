@@ -1,6 +1,20 @@
-import { eventDescription, selectEvent } from "./beach-events.mjs";
-import { isLanternSeason } from "./beach-festivals.mjs";
-import { defaultMoon, nightMoon, showsMoon } from "./beach-moon.mjs";
+import { eventDescription, selectEvent } from "./beach-events.ts";
+import { isLanternSeason } from "./beach-festivals.ts";
+import { defaultMoon, nightMoon, showsMoon } from "./beach-moon.ts";
+
+export interface ChicagoDate {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+}
+
+interface BeachScene {
+  phase: string;
+  holiday: string;
+  event: string | null;
+  moon?: string;
+}
 
 const CHICAGO_LATITUDE = 41.88;
 const CHICAGO_LONGITUDE = -87.63;
@@ -15,7 +29,7 @@ const chicagoDate = new Intl.DateTimeFormat("en-US", {
   hourCycle: "h23"
 });
 
-const phaseDescriptions = {
+const phaseDescriptions: Record<string, string> = {
   night: "A tropical cove on a moonless night",
   dawn: "First light over a tropical cove",
   sunrise: "Sunrise over a tropical cove",
@@ -28,7 +42,7 @@ const phaseDescriptions = {
   dusk: "The last glow of dusk over a tropical cove"
 };
 
-const holidayDescriptions = {
+const holidayDescriptions: Record<string, string> = {
   ordinary: "with palms, a distant island and passing clouds",
   halloween: "with a crooked witch's hat perched on a jack-o'-lantern",
   christmas: "with lights in the palms and presents on the beach",
@@ -38,7 +52,7 @@ const holidayDescriptions = {
   "lunar-valentine": "with red paper lanterns and a heart of seashells on the sand"
 };
 
-function getHoliday(parts, phase) {
+function getHoliday(parts: ChicagoDate, phase: string) {
   if (parts.month === 10 && parts.day >= 25) {
     return "halloween";
   }
@@ -59,7 +73,7 @@ function getHoliday(parts, phase) {
   return valentine ? "valentine" : "ordinary";
 }
 
-function getPhase(date) {
+function getPhase(date: Date) {
   // NOAA's approximate solar position equations. UTC plus longitude gives solar
   // time directly, including across civil clock changes and leap years.
   // https://gml.noaa.gov/grad/solcalc/solareqns.PDF
@@ -108,10 +122,11 @@ function getPhase(date) {
 export const phases = Object.keys(phaseDescriptions);
 export const holidays = Object.keys(holidayDescriptions);
 
-export function getBanner(date) {
-  const parts = Object.fromEntries(chicagoDate.formatToParts(date).map(({ type, value }) => [type, Number(value)]));
+export function getBanner(date: Date) {
+  const { year, month, day, hour } = Object.fromEntries(chicagoDate.formatToParts(date).map(({ type, value }) => [type, Number(value)]));
+  const parts = { year, month, day, hour };
   const phase = getPhase(date);
-  const scene = {
+  const scene: BeachScene = {
     phase,
     holiday: getHoliday(parts, phase),
     event: selectEvent(phase, parts)
@@ -123,15 +138,15 @@ export function getBanner(date) {
   return scene;
 }
 
-export function hasDarkSky(phase) {
+export function hasDarkSky(phase: string) {
   return phase === "night" || phase === "dawn" || phase === "dusk";
 }
 
-export function scatteredShells(phase) {
+export function scatteredShells(phase: string) {
   return ["golden-hour", "sunset", "dusk", "night"].includes(phase);
 }
 
-export function sceneDescription(phase, holiday, event, moon = defaultMoon) {
+export function sceneDescription(phase: string, holiday: string, event: string | null, moon = defaultMoon) {
   let decorations = holiday === "new-year" && hasDarkSky(phase)
     ? "with pennants on the beach and fireworks above the island"
     : holidayDescriptions[holiday];
@@ -154,7 +169,7 @@ export function sceneDescription(phase, holiday, event, moon = defaultMoon) {
   return event ? `${scene} ${eventDescription(event)}` : scene;
 }
 
-export function sceneAsset(phase, holiday, event, moon = defaultMoon) {
+export function sceneAsset(phase: string, holiday: string, event: string | null, moon = defaultMoon) {
   const name = event ? `${holiday}/events/${phase}-${event}` : `${holiday}/${phase}`;
   return showsMoon(phase, event) && moon !== defaultMoon ? `${name}-${moon}.svg` : `${name}.svg`;
 }

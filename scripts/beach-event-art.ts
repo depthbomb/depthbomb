@@ -1,10 +1,10 @@
-import { shoreArtwork } from "./beach-shore.mjs";
-import { ghostShip } from "./beach-pirate.mjs";
-import { coconut, flyingFish, whale } from "./beach-wildlife.mjs";
-import { bottle, kitesurfer, mantaRay, sandbar } from "./beach-lagoon.mjs";
-import { rainArtwork, rainbowArtwork } from "./beach-weather.mjs";
+import { shoreArtwork } from "./beach-shore.ts";
+import { ghostShip } from "./beach-pirate.ts";
+import { coconut, flyingFish, whale } from "./beach-wildlife.ts";
+import { bottle, kitesurfer, mantaRay, sandbar } from "./beach-lagoon.ts";
+import { rainArtwork, rainbowArtwork } from "./beach-weather.ts";
 
-function ferry(arriving) {
+function ferry(arriving: boolean) {
   const x = arriving ? 260 : 620;
   return {
     WATER_EVENT: `<g id="ferry" transform="translate(${x} 154)"><g class="crossing">
@@ -80,7 +80,7 @@ function partyYacht() {
   };
 }
 
-function floatplane(arriving) {
+function floatplane(arriving: boolean) {
   const x = arriving ? 260 : 620;
   const y = arriving ? 54 : 38;
   return {
@@ -154,7 +154,7 @@ function glowingSurf() {
   };
 }
 
-export function eventArtwork(stage, phase) {
+export function eventArtwork(stage: string | null, phase: string) {
   switch (stage) {
     case null: return {};
     case "ferry-arriving": return ferry(true);

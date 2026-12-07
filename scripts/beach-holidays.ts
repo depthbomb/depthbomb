@@ -1,6 +1,6 @@
-import { hasDarkSky, scatteredShells } from "./beach-calendar.mjs";
+import { hasDarkSky, scatteredShells } from "./beach-calendar.ts";
 
-function halloween(dark) {
+function halloween(dark: boolean) {
   const face = dark ? "#ffd378" : "#56301e";
   const defs = `<g id="pumpkin">
       <path d="M-2-13q-2-9 5-12l2 3q-6 3-4 9Z" fill="{{GROVE}}"/>
@@ -19,7 +19,7 @@ function halloween(dark) {
   return { defs, shore };
 }
 
-function christmas(dark) {
+function christmas(dark: boolean) {
   const defs = `<g id="parcel">
       <path d="m-10-9 11-4 11 4-10 4Z" fill="{{SAIL}}"/>
       <path d="m-10-9 12 4v14l-12-5Z" fill="{{PUMPKIN}}"/><path d="m2-5 10-4V5L2 9Z" fill="{{FLOWER}}"/>
@@ -27,7 +27,7 @@ function christmas(dark) {
       <path d="M0-11q-11-6-8-9 4-2 9 8 3-11 8-10 4 4-8 11Z" fill="none" stroke="{{LIGHT}}" stroke-width="1.8"/>
     </g>`;
   const colors = dark ? ["#ffbd75", "#ff7e75", "#8ae4bd"] : ["#e9a853", "#c3574f", "#5b9d80"];
-  function bulbs(points, tilt) {
+  function bulbs(points: [number, number][], tilt: number) {
     return points.map(([x, y], i) =>
       `<g transform="translate(${x} ${y}) rotate(${tilt})" fill="${colors[i % colors.length]}"><path d="M0 0v1.5" stroke="{{TRUNK}}" stroke-width="1.3"/><circle cy="3" r="4.4" opacity="${dark ? ".23" : ".06"}"/><ellipse cy="3" rx="1.7" ry="2.4"/></g>`
     ).join("");
@@ -44,7 +44,7 @@ function christmas(dark) {
   return { defs, shore, trunk, frond };
 }
 
-function newYear(dark) {
+function newYear(dark: boolean) {
   const defs = `<g id="burst" fill="none" stroke="currentColor" stroke-linecap="round">
     <path d="M0-8v-13m5 15 9-12m-7 16 14-6M9 2l12 3M5 7l9 11M0 9v8m-5-10-7 10m4-14-13 5m13-11-11-5m14 2-8-12" stroke-width="1.6"/>
     <path d="m0-26 0-2m18 7 1-2m7 14 2-1m-2 16 2 1M-24-10l-2-1m7 26-2 2" stroke-width="2"/>
@@ -83,7 +83,7 @@ function newYear(dark) {
   return { defs, sky, shore, motion, keyframes };
 }
 
-function lunarLanterns(dark) {
+function lunarLanterns(dark: boolean) {
   const paper = dark ? "#ef6544" : "#ba4239";
   const rim = dark ? "#ffd17c" : "#d3984e";
   const lanterns = [[146, 148, .9], [172, 152, 1], [200, 151, .93]];
@@ -111,7 +111,7 @@ function lunarLanterns(dark) {
   };
 }
 
-function shellHeart(phase) {
+function shellHeart(phase: string) {
   const washed = scatteredShells(phase);
   const displaced = [[3,-6],[12,-8],[7,-4],[18,-7],[12,-4],[19,-3],[6,-2]];
   const shells = Array.from({ length: 28 }, (_, i) => {
@@ -129,7 +129,7 @@ function shellHeart(phase) {
   };
 }
 
-export function holidayDetails(holiday, phase) {
+export function holidayDetails(holiday: string, phase: string): Partial<Record<"defs" | "shore" | "frond" | "sky" | "trunk" | "keyframes" | "motion", string>> {
   const dark = hasDarkSky(phase);
   switch (holiday) {
     case "halloween": return halloween(dark);

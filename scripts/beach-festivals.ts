@@ -1,3 +1,4 @@
+import type { ChicagoDate } from "./beach-calendar.ts";
 // Gregorian day of year of the first day of the Chinese lunisolar year.
 // Derived from System.Globalization.ChineseLunisolarCalendar (1901 through 2100).
 // Reference dates: https://www.hko.gov.hk/en/gts/time/conversion.htm
@@ -19,7 +20,7 @@ const chineseDate = new Intl.DateTimeFormat("en-US-u-ca-chinese", {
   timeZone: "UTC"
 });
 
-export function isLanternSeason({ year, month, day }) {
+export function isLanternSeason({ year, month, day }: Pick<ChicagoDate, "year" | "month" | "day">) {
   if (month > 3) {
     return false;
   }

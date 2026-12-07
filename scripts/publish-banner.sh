@@ -30,7 +30,7 @@ cleanup() {
 trap cleanup EXIT
 git --git-dir="$cache" worktree add --quiet --detach "$checkout" "$revision"
 cd "$checkout"
-"$runtime" scripts/update-time-of-day.mjs
+"$runtime" scripts/update-time-of-day.ts
 
 git add -- README.md
 if git diff --cached --quiet -- README.md; then

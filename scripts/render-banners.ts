@@ -1,10 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { holidays, phases, sceneAsset } from "./beach-calendar.mjs";
-import { eventArtwork } from "./beach-event-art.mjs";
-import { eventStagesForPhase } from "./beach-events.mjs";
-import { holidayDetails } from "./beach-holidays.mjs";
-import { defaultMoon, moonDisc, moonLighting, moons, showsMoon } from "./beach-moon.mjs";
-import { overcastColors } from "./beach-weather.mjs";
+import { holidays, phases, sceneAsset } from "./beach-calendar.ts";
+import { eventArtwork } from "./beach-event-art.ts";
+import { eventStagesForPhase } from "./beach-events.ts";
+import { holidayDetails } from "./beach-holidays.ts";
+import { defaultMoon, moonDisc, moonLighting, moons, showsMoon } from "./beach-moon.ts";
+import { overcastColors } from "./beach-weather.ts";
 
 const template = (await readFile(new URL("../assets/time-of-day.template.svg", import.meta.url), "utf8")).replaceAll("\r\n", "\n");
 const output = new URL("../assets/beach/", import.meta.url);
@@ -78,7 +78,7 @@ const palettes = {
 };
 
 // Coordinates are art direction for each solar phase; the sea horizon is y=144.
-const lighting = {
+const lighting: Record<string, { palette: keyof typeof palettes, x: number, y: number, stars: number, glint: number }> = {
   night:           { palette: "night",   x: 373, y: 42,  stars: .92, glint: .68 },
   dawn:            { palette: "dawn",    x: 187, y: 155, stars: .28, glint: .21 },
   sunrise:         { palette: "sunrise", x: 205, y: 137, stars: 0,   glint: .85 },
@@ -91,8 +91,8 @@ const lighting = {
   dusk:            { palette: "dusk",    x: 714, y: 155, stars: .29, glint: .23 }
 };
 
-function getColors(palette) {
-  const colors = {};
+function getColors(palette: Record<string, string>) {
+  const colors: Record<string, string> = {};
   for (const [group, names] of Object.entries(swatches)) {
     const values = palette[group].split(" ");
     if (values.length !== names.length) {
@@ -107,7 +107,7 @@ function getColors(palette) {
   return colors;
 }
 
-function one(value) {
+function one(value: number) {
   return Number(value.toFixed(1));
 }
 
@@ -127,7 +127,7 @@ function palmFrond() {
   return blades.join("");
 }
 
-function scatteredPath(count, draw) {
+function scatteredPath(count: number, draw: (random: () => number) => string) {
   let seed = 811;
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -166,7 +166,7 @@ const texture = {
   })
 };
 
-function luminary(phase, { x, y }, light, moon) {
+function luminary(phase: string, { x, y }: { x: number, y: number }, light: string, moon: string) {
   const night = phase === "night";
   const illumination = night ? moonLighting(moon) : 1;
   if (!illumination) {
@@ -185,7 +185,7 @@ function luminary(phase, { x, y }, light, moon) {
   return `<g transform="translate(${x} ${y})"><ellipse rx="${halo}" ry="${halo * .87}" fill="url(#halo)" opacity="${.42 + .58 * illumination}"/>${disc}</g>`;
 }
 
-function render(phase, holiday, event, moon) {
+function render(phase: string, holiday: string, event: string | null, moon: string) {
   const light = lighting[phase];
   const colors = getColors(palettes[light.palette]);
   const storm = event === "storm";
@@ -198,7 +198,7 @@ function render(phase, holiday, event, moon) {
   const illumination = moonlit ? moonLighting(moon) : 0;
   if (moonlit) {
     for (const surface of ["DEEP", "OCEAN", "SHALLOWS", "FOAM", "SAND", "WET_SAND", "DRY_SAND"]) {
-      const channels = colors[surface].slice(1).match(/../g);
+      const channels = colors[surface].slice(1).match(/../g)!;
       colors[surface] = "#" + channels.map(channel => {
         const brightness = parseInt(channel, 16) * (.64 + .56 * illumination);
         return Math.min(255, Math.round(brightness)).toString(16).padStart(2, "0");
@@ -212,7 +212,7 @@ function render(phase, holiday, event, moon) {
 
   const details = holidayDetails(holiday, phase);
   const position = phases.indexOf(phase);
-  const values = {
+  const values: Record<string, string | number> = {
     ...texture,
     ...colors,
     LUMINARY: wet ? "" : luminary(phase, light, colors.LIGHT, moon),
@@ -230,7 +230,7 @@ function render(phase, holiday, event, moon) {
     NEAR_OFFSET: (position * 163 + 55) % 900
   };
 
-  const layers = {
+  const layers: Record<string, string> = {
     HOLIDAY_DEFS: details.defs ?? "",
     SKY_DETAILS: details.sky ?? "",
     HOLIDAY_SHORE: details.shore ?? "",
@@ -255,7 +255,7 @@ function render(phase, holiday, event, moon) {
       throw new Error(`Unknown SVG token: ${key}`);
     }
 
-    return values[key];
+    return String(values[key]);
   });
 
   return svg.replace(/[ \t]+$/gm, "");

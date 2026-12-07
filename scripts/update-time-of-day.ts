@@ -1,5 +1,5 @@
 import { access, readFile, writeFile } from "node:fs/promises";
-import { getBanner, sceneAsset, sceneDescription } from "./beach-calendar.mjs";
+import { getBanner, sceneAsset, sceneDescription } from "./beach-calendar.ts";
 
 const README = new URL("../README.md", import.meta.url);
 const ASSETS = new URL("../assets/beach/", import.meta.url);

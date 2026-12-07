@@ -1,4 +1,4 @@
-export function sandbar(split) {
+export function sandbar(split: boolean) {
   const sand = split
     ? "M493 178q23-14 64-16 13 0 19 3-14 5-28 5-31 0-55 8ZM616 166q20-1 39 3 24 5 49 3-18 7-45 2-25-7-43-8Z"
     : "M481 181q30-20 75-22 36-3 77 6 44 10 83 3-29 15-72 6-48-13-87-11-43 1-76 18Z";
@@ -12,7 +12,7 @@ export function sandbar(split) {
   };
 }
 
-export function bottle(ashore) {
+export function bottle(ashore: boolean) {
   const glass = `<g transform="rotate(${ashore ? -76 : -62})">
     <path d="M-2-10h4v5q0 2 3 3v12q0 2-2 2h-6q-2 0-2-2V-2q3-1 3-3Z" fill="#518873" stroke="{{TRUNK}}" stroke-width="1.1"/>
     <rect x="-2.1" y="-12" width="4.2" height="3" rx=".7" fill="{{BARK_LIGHT}}"/>

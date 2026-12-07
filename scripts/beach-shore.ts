@@ -14,7 +14,7 @@ function crab() {
   };
 }
 
-function footprints(fading) {
+function footprints(fading: boolean) {
   const steps = [[215,204],[235,201],[255,209],[276,204],[297,212],[318,207],[339,215],[360,209],[381,218],[403,214]];
   const prints = steps.map(([x, y], i) => {
     if (fading && i % 4 === 1) {
@@ -34,7 +34,7 @@ function footprints(fading) {
   };
 }
 
-function sandcastle(eroded) {
+function sandcastle(eroded: boolean) {
   const walls = eroded ? `
     <path d="M-24 0q3-6 8-6l3-7 4 2 2-5 4 3-1 7 4 2 5-2 5 3h6q5 0 9 4Z" fill="{{WET_SAND}}" stroke="{{BARK_LIGHT}}" stroke-width=".8"/>
     <path d="m-12-10 3 2 3-2-1 6-6 3Zm8 6 8 2-5 2Z" fill="{{SAND}}"/>
@@ -52,7 +52,7 @@ function sandcastle(eroded) {
   };
 }
 
-function bonfire(embers) {
+function bonfire(embers: boolean) {
   const flames = `<g class="fire-flame">
     <path d="M-10 0q-4-7 1-16 0 5 4 5-2-8 5-17 0 8 4 13l3-6q1 7 4 11 3 8-5 11Z" fill="#ef7836"/>
     <path d="M-6 0q-2-4 1-11 1 5 3 4 3-3 2-10 8 11 6 15L2 1Z" fill="#ffc260"/>
@@ -78,7 +78,7 @@ function bonfire(embers) {
   };
 }
 
-export function shoreArtwork(stage) {
+export function shoreArtwork(stage: string) {
   switch (stage) {
     case "bonfire": return bonfire(false);
     case "embers": return bonfire(true);

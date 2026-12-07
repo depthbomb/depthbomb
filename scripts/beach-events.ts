@@ -1,3 +1,4 @@
+import type { ChicagoDate } from "./beach-calendar.ts";
 import { createHash } from "node:crypto";
 
 // A beach day starts at dawn and ends with the following night.
@@ -68,7 +69,7 @@ const extraEvents = [
   { phases: daylight, stages: ["whale"] }
 ];
 
-const descriptions = {
+const descriptions: Record<string, string> = {
   "ferry-arriving": "An island ferry enters the lagoon.",
   "ferry-departing": "The island ferry passes the far headland.",
   "plane-arriving": "A floatplane flies in over the palms.",
@@ -99,11 +100,11 @@ const descriptions = {
   whale: "Beyond the reef, a whale spouts and then raises its tail flukes to dive."
 };
 
-function warmSeason(month) {
+function warmSeason(month: number) {
   return month >= 3 && month <= 8;
 }
 
-function dailyPlan(day) {
+function dailyPlan(day: number) {
   const date = new Date(day);
   const seed = createHash("sha256").update(`depthbomb/beach-events/v1/${day}`).digest();
   const available = events.filter(event => event.stages[0] !== "storm" || warmSeason(date.getUTCMonth() + 1));
@@ -131,7 +132,7 @@ function dailyPlan(day) {
   };
 }
 
-function plannedStage(plan, phase) {
+function plannedStage(plan: ReturnType<typeof dailyPlan>, phase: string) {
   if (!plan) {
     return null;
   }
@@ -150,7 +151,7 @@ function plannedStage(plan, phase) {
 }
 
 // In a Halloween week without a ferry, reserve the last unoccupied evening.
-function extraPirateNight(year) {
+function extraPirateNight(year: number) {
   let freeNight = null;
   for (let day = 25; day <= 31; day++) {
     const date = Date.UTC(year, 9, day);
@@ -167,12 +168,12 @@ function extraPirateNight(year) {
   return freeNight;
 }
 
-export function eventDescription(stage) {
+export function eventDescription(stage: string) {
   return descriptions[stage];
 }
 
-export function eventStagesForPhase(phase, holiday = "ordinary") {
-  const stages = [...events, ...extraEvents.filter(Boolean)].flatMap(({ phases, stages }) => {
+export function eventStagesForPhase(phase: string, holiday = "ordinary") {
+  const stages = [...events, ...extraEvents.filter(event => event !== null)].flatMap(({ phases, stages }) => {
     const position = phases.indexOf(phase);
     return stages.filter((_, leg) => position >= leg && position - leg <= phases.length - stages.length);
   });
@@ -187,7 +188,7 @@ export function eventStagesForPhase(phase, holiday = "ordinary") {
   return stages;
 }
 
-export function selectEvent(phase, { year, month, day, hour }) {
+export function selectEvent(phase: string, { year, month, day, hour }: ChicagoDate) {
   // UTC arithmetic here normalizes a Chicago calendar date across month boundaries.
   const today = Date.UTC(year, month - 1, day);
   const todayPlan = dailyPlan(today);

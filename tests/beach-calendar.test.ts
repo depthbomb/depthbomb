@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { sep } from "node:path";
-import test from "node:test";
-import { getBanner, holidays, phases, sceneAsset, sceneDescription } from "../scripts/beach-calendar.mjs";
-import { eventStagesForPhase, selectEvent } from "../scripts/beach-events.mjs";
-import { defaultMoon, moons, nightMoon, showsMoon } from "../scripts/beach-moon.mjs";
+import { test } from "bun:test";
+import { getBanner, holidays, phases, sceneAsset, sceneDescription } from "../scripts/beach-calendar.ts";
+import { eventStagesForPhase, selectEvent } from "../scripts/beach-events.ts";
+import { defaultMoon, moons, nightMoon, showsMoon } from "../scripts/beach-moon.ts";
 
 test("Marin sees the decorations change at local midnight", () => {
   const boundaries = [
@@ -57,14 +57,14 @@ test("Link can visit every scene on the calendar", async () => {
         assert.equal(scene.includes('id="ferry"'), event?.startsWith("ferry-") ?? false, asset);
         assert.equal(scene.includes('id="floatplane"'), event?.startsWith("plane-") ?? false, asset);
         assert.equal(scene.includes('id="party-yacht"'), event === "party-yacht", asset);
-        assert.equal(scene.includes('id="rainfall"'), ["storm", "rain"].includes(event), asset);
+        assert.equal(scene.includes('id="rainfall"'), (event === "storm" || event === "rain"), asset);
         assert.equal(scene.includes('class="lightning"'), event === "storm", asset);
         assert.equal(scene.includes('id="witch-hat"'), holiday === "halloween", asset);
         assert.equal(scene.includes('id="frond-lights"'), holiday === "christmas", asset);
         assert.equal(scene.includes('class="firework-bloom"'), holiday === "new-year" && ["dawn", "dusk", "night"].includes(phase), asset);
         assert.equal(scene.includes('id="lunar-lanterns"'), ["lunar-new-year", "lunar-valentine"].includes(holiday), asset);
         assert.equal(scene.includes('id="shell-heart"'), ["valentine", "lunar-valentine"].includes(holiday), asset);
-        assert.equal(scene.includes('id="ghost-lantern"'), ["ghost-ship-lantern", "ghost-pirate-ship"].includes(event), asset);
+        assert.equal(scene.includes('id="ghost-lantern"'), (event === "ghost-ship-lantern" || event === "ghost-pirate-ship"), asset);
         assert.equal(scene.includes('id="ghost-pirate-ship"'), event === "ghost-pirate-ship", asset);
         for (const sighting of ["flying-fish", "whale", "falling-coconut", "fallen-coconut"]) {
           assert.equal(scene.includes(`id="${sighting}"`), event === sighting, asset);
@@ -84,13 +84,13 @@ test("Link can visit every scene on the calendar", async () => {
   }
   const files = await readdir(assets, { recursive: true });
   assert.deepEqual(new Set(files.filter(path => path.endsWith(".svg")).map(path => path.split(sep).join("/"))), expected);
-});
+}, 60_000);
 
 test("Jingle's light strand shares the swaying frond in both wind settings", async () => {
   for (const name of ["night", "events/night-storm"]) {
     const scene = await readFile(new URL(`../assets/beach/christmas/${name}.svg`, import.meta.url), "utf8");
     const strand = scene.match(/<g class="palm-crown outer-fronds"><use xlink:href="#palm-front"\/><g id="frond-lights" transform="([^"]+)"/);
-    assert.ok(strand, name);
+    assert.ok(strand && strand.index !== undefined, name);
     assert.ok(scene.includes(`<use xlink:href="#frond" transform="${strand[1]}"/>`), name);
     assert.ok(scene.indexOf('id="trunk-lights"') < strand.index);
   }
@@ -128,15 +128,15 @@ test("The pirate ship follows its bow lantern on a Halloween evening", () => {
         }
       }
     }
-    assert.ok(crossings > 0, year);
+    assert.ok(crossings > 0, String(year));
     assert.notEqual(selectEvent("night", { year, month: 11, day: 1, hour: 1 }), "ghost-pirate-ship");
   }
 });
 
 test("The wildlife scenes have distinct still poses and motion for the sighting", async () => {
-  const asset = async event => readFile(new URL(`../assets/beach/ordinary/events/morning-${event}.svg`, import.meta.url), "utf8");
+  const asset = async (event: string) => readFile(new URL(`../assets/beach/ordinary/events/morning-${event}.svg`, import.meta.url), "utf8");
   const [fish, whale, drop, landed] = await Promise.all(["flying-fish", "whale", "falling-coconut", "fallen-coconut"].map(asset));
-  const rules = svg => svg.split("@media (prefers-reduced-motion: no-preference) {")[1].split("@keyframes")[0];
+  const rules = (svg: string) => svg.split("@media (prefers-reduced-motion: no-preference) {")[1].split("@keyframes")[0];
   assert.equal(new Set([...fish.matchAll(/--fish-delay:([-.\d]+)s/g)].map(match => match[1])).size, 4);
   assert.match(rules(fish), /animation: fish-spray/);
   assert.match(rules(whale), /animation: whale-breathe/);
@@ -155,8 +155,8 @@ test("Isabelle sees staggered fireworks and a still display with reduced motion"
   assert.match(motion, /animation: yacht-sweep/);
   const offsets = [...scene.matchAll(/--shell-delay:([-\d]+)s/g)].map(([, delay]) => delay);
   assert.equal(new Set(offsets).size, 3);
-  assert.equal(scene.match(/class="firework-launch" opacity="0"/g).length, 3);
-  assert.equal(scene.match(/<g class="firework-bloom"><use xlink:href="#burst"/g).length, 3);
+  assert.equal(scene.match(/class="firework-launch" opacity="0"/g)?.length, 3);
+  assert.equal(scene.match(/<g class="firework-bloom"><use xlink:href="#burst"/g)?.length, 3);
 });
 
 test("Luna sees the lunar cycle from Chicago and the same moon across midnight", () => {
@@ -164,7 +164,7 @@ test("Luna sees the lunar cycle from Chicago and the same moon across midnight",
   for (const [month, day, moon] of [
     [1, 18, "new-moon"], [1, 25, "first-quarter"], [2, 1, "full-moon"], [2, 8, "last-quarter"],
     [12, 8, "new-moon"], [12, 16, "first-quarter"], [12, 23, "full-moon"], [12, 30, "last-quarter"]
-  ]) {
+  ] as const) {
     assert.equal(nightMoon({ year: 2026, month, day, hour: 22 }), moon);
     assert.equal(nightMoon({ year: 2026, month, day: day + 1, hour: 3 }), moon);
   }
@@ -197,7 +197,7 @@ test("Kapp'n and Dodo Airlines each cross two neighboring phases", () => {
     ["2026-10-27T21:40Z", "golden-hour", "halloween", "plane-arriving"],
     ["2026-10-27T22:40Z", "sunset", "halloween", "plane-departing"],
     ["2026-10-27T23:10Z", "dusk", "halloween", null]
-  ];
+  ] as const;
   for (const [time, phase, holiday, event] of cases) {
     assert.deepEqual(getBanner(new Date(time)), { phase, holiday, event }, time);
   }
@@ -213,7 +213,7 @@ test("Marin sees footprints fade and a sandcastle wash away", () => {
   const visits = [
     ["2026-01-13T21:00Z", "fresh-footprints"], ["2026-01-13T22:10Z", "fading-footprints"], ["2026-01-13T23:40Z", null],
     ["2026-10-30T15:00Z", "sandcastle"], ["2026-10-30T17:00Z", "eroded-sandcastle"], ["2026-10-30T20:00Z", null]
-  ];
+  ] as const;
   for (const [time, event] of visits) {
     assert.equal(getBanner(new Date(time)).event, event, time);
   }
@@ -243,7 +243,7 @@ test("Celeste can revisit a sighting after midnight or a missed timer tick", () 
   for (let t = start; t < end; t += 600_000) {
     const scene = getBanner(new Date(t));
     if (previous.phase !== scene.phase) {
-      if (sequels.has(scene.event)) {
+      if (scene.event && sequels.has(scene.event)) {
         assert.equal(previous.event, sequels.get(scene.event), new Date(t).toISOString());
       }
     }
@@ -263,7 +263,7 @@ test("Celeste can revisit a sighting after midnight or a missed timer tick", () 
     if (scene.event === "sandcastle") {
       assert.ok(["early-morning", "morning", "midday", "afternoon"].includes(scene.phase));
     }
-    if (["shooting-star", "glowing-surf", "party-yacht"].includes(scene.event)) {
+    if (scene.event && ["shooting-star", "glowing-surf", "party-yacht"].includes(scene.event)) {
       assert.ok(["dusk", "night", "dawn"].includes(scene.phase));
     }
     if (scene.event) {

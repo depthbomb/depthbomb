@@ -1,3 +1,4 @@
+import type { ChicagoDate } from "./beach-calendar.ts";
 // NASA GSFC lists this new moon in UT. A mean synodic month is sufficient for
 // eight illustrated phases; no ephemeris or network request is needed on the Pi.
 // https://eclipse.gsfc.nasa.gov/phase/phases2001.html
@@ -10,23 +11,23 @@ export const moons = [
 ];
 export const defaultMoon = "waxing-crescent";
 
-export function showsMoon(phase, event) {
+export function showsMoon(phase: string, event: string | null) {
   return phase === "night" && event !== "storm" && event !== "rain";
 }
 
-export function nightMoon({ year, month, day, hour }) {
+export function nightMoon({ year, month, day, hour }: ChicagoDate) {
   // Sample the middle of this Chicago night once on both sides of midnight.
   const midnight = Date.UTC(year, month - 1, day + Number(hour >= 12), 6);
   const eighths = Math.round((midnight - epoch) / lunationMs * moons.length);
   return moons[(eighths % moons.length + moons.length) % moons.length];
 }
 
-export function moonLighting(moon) {
+export function moonLighting(moon: string) {
   const index = moons.indexOf(moon);
   return (1 - Math.cos(index * Math.PI / 4)) / 2;
 }
 
-export function moonDisc(moon, color) {
+export function moonDisc(moon: string, color: string) {
   if (moon === "new-moon") {
     return "";
   }

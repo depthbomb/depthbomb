@@ -1,4 +1,4 @@
-export function ghostShip(revealed) {
+export function ghostShip(revealed: boolean) {
   const vessel = revealed ? `<g id="ghost-pirate-ship">
     <g fill="#a6d2c5" opacity=".75">
       <path d="M-27-34q7 2 18-1-4 7-2 14l-5-2-2 4-3-3-5 2q3-8-1-14Z"/>
