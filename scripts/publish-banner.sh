@@ -32,12 +32,10 @@ git --git-dir="$cache" worktree add --quiet --detach "$checkout" "$revision"
 cd "$checkout"
 "$runtime" scripts/update-time-of-day.ts
 
-git add -- README.md
-if git diff --cached --quiet -- README.md; then
+if git diff --quiet -- README.md; then
   exit 0
 fi
 
-git -c user.name="Depthbomb banner updater" -c user.email="profile-banner@users.invalid" \
-  commit --quiet -m "chore(profile): update beach banner" -- README.md
+bash scripts/commit-banner.sh
 # A concurrent edit rejects this push. The next tick recalculates from its new tip.
 git push "$remote" HEAD:refs/heads/master
