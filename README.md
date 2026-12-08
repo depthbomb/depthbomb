@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/dusk-glowing-surf.svg" width="750" height="200" alt="The last glow of dusk over a tropical cove with palms, a distant island and passing clouds. Blue-green bioluminescence flickers along the surf.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/night-new-moon.svg" width="750" height="200" alt="A tropical cove on a moonless night with palms, a distant island and passing clouds.">
 </p>
 <!-- time-of-day:end -->
 
