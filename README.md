@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/morning-ferry-departing.svg" width="750" height="200" alt="Morning sunshine over a tropical cove with palms, a distant island and passing clouds. The island ferry passes the far headland.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/midday.svg" width="750" height="200" alt="A tropical cove in the midday sun with palms, a distant island and passing clouds.">
 </p>
 <!-- time-of-day:end -->
 
