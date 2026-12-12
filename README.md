@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/early-morning-sandbar.svg" width="750" height="200" alt="A tropical cove in the early morning light with palms, a distant island and passing clouds. Low tide reveals a crescent sandbar offshore.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/morning-split-sandbar.svg" width="750" height="200" alt="Morning sunshine over a tropical cove with palms, a distant island and passing clouds. The returning tide divides the sandbar into two islets.">
 </p>
 <!-- time-of-day:end -->
 
