@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/midday-sandcastle.svg" width="750" height="200" alt="A tropical cove in the midday sun with palms, a distant island and passing clouds. A sandcastle stands at the edge of the water.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/afternoon-eroded-sandcastle.svg" width="750" height="200" alt="Afternoon sunshine over a tropical cove with palms, a distant island and passing clouds. The tide has worn the sandcastle down to one broken tower.">
 </p>
 <!-- time-of-day:end -->
 
