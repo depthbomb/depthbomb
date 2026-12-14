@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/early-morning-manta-ray.svg" width="750" height="200" alt="A tropical cove in the early morning light with palms, a distant island and passing clouds. A manta ray glides through the shallows beneath the surface ripples.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/morning.svg" width="750" height="200" alt="Morning sunshine over a tropical cove with palms, a distant island and passing clouds.">
 </p>
 <!-- time-of-day:end -->
 
