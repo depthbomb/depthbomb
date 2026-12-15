@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/dusk-bonfire.svg" width="750" height="200" alt="The last glow of dusk over a tropical cove with palms, a distant island and passing clouds. A driftwood fire lights the sand and the trunk of a nearby palm.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/night-embers-first-quarter.svg" width="750" height="200" alt="A tropical cove under a first quarter moon with palms, a distant island and passing clouds. The driftwood fire has settled into a bed of amber embers.">
 </p>
 <!-- time-of-day:end -->
 
