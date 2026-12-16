@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/night-embers-first-quarter.svg" width="750" height="200" alt="A tropical cove under a first quarter moon with palms, a distant island and passing clouds. The driftwood fire has settled into a bed of amber embers.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/dawn-shooting-star.svg" width="750" height="200" alt="First light over a tropical cove with palms, a distant island and passing clouds. A shooting star streaks across the sky.">
 </p>
 <!-- time-of-day:end -->
 
