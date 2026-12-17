@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/dawn-party-yacht.svg" width="750" height="200" alt="First light over a tropical cove with palms, a distant island and passing clouds. A yacht lies at anchor offshore, with colored deck strobes and spotlights sweeping overhead.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/sunrise.svg" width="750" height="200" alt="Sunrise over a tropical cove with palms, a distant island and passing clouds.">
 </p>
 <!-- time-of-day:end -->
 
