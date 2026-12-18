@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/afternoon.svg" width="750" height="200" alt="Afternoon sunshine over a tropical cove with palms, a distant island and passing clouds.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/golden-hour-whale.svg" width="750" height="200" alt="Golden evening light on a tropical cove with palms, a distant island and passing clouds. Beyond the reef, a whale spouts and then raises its tail flukes to dive.">
 </p>
 <!-- time-of-day:end -->
 
