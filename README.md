@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/events/dawn-glowing-surf.svg" width="750" height="200" alt="First light over a tropical cove with lights in the palms and presents on the beach. Blue-green bioluminescence flickers along the surf.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/sunrise.svg" width="750" height="200" alt="Sunrise over a tropical cove with lights in the palms and presents on the beach.">
 </p>
 <!-- time-of-day:end -->
 
