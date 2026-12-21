@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/dusk.svg" width="750" height="200" alt="The last glow of dusk over a tropical cove with lights in the palms and presents on the beach.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/night-waxing-gibbous.svg" width="750" height="200" alt="A tropical cove under a waxing gibbous moon with lights in the palms and presents on the beach.">
 </p>
 <!-- time-of-day:end -->
 
