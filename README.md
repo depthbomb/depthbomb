@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/events/midday-rain.svg" width="750" height="200" alt="Light rain falls over a tropical cove (midday) with lights in the palms and presents on the beach.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/events/afternoon-rain.svg" width="750" height="200" alt="Light rain falls over a tropical cove (afternoon) with lights in the palms and presents on the beach.">
 </p>
 <!-- time-of-day:end -->
 
