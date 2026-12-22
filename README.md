@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/events/golden-hour-rainbow.svg" width="750" height="200" alt="Golden evening light on a tropical cove with lights in the palms and presents on the beach. A partial rainbow hangs opposite the sun as the last drops of a shower fall.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/sunset.svg" width="750" height="200" alt="Sunset over a tropical cove with lights in the palms and presents on the beach.">
 </p>
 <!-- time-of-day:end -->
 
