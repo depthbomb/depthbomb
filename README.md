@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/events/dusk-shooting-star.svg" width="750" height="200" alt="The last glow of dusk over a tropical cove with lights in the palms and presents on the beach. A shooting star streaks across the sky.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/night-full-moon.svg" width="750" height="200" alt="A tropical cove under a full moon with lights in the palms and presents on the beach.">
 </p>
 <!-- time-of-day:end -->
 
