@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/events/midday-sandbar.svg" width="750" height="200" alt="A tropical cove in the midday sun with lights in the palms and presents on the beach. Low tide reveals a crescent sandbar offshore.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/events/afternoon-split-sandbar.svg" width="750" height="200" alt="Afternoon sunshine over a tropical cove with lights in the palms and presents on the beach. The returning tide divides the sandbar into two islets.">
 </p>
 <!-- time-of-day:end -->
 
