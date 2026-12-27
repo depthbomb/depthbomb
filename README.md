@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/christmas/night-waning-gibbous.svg" width="750" height="200" alt="A tropical cove under a waning gibbous moon with lights in the palms and presents on the beach.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/night-waning-gibbous.svg" width="750" height="200" alt="A tropical cove under a waning gibbous moon with palms, a distant island and passing clouds.">
 </p>
 <!-- time-of-day:end -->
 
