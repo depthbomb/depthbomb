@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/midday.svg" width="750" height="200" alt="A tropical cove in the midday sun with festival pennants for the New Year.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/afternoon.svg" width="750" height="200" alt="Afternoon sunshine over a tropical cove with festival pennants for the New Year.">
 </p>
 <!-- time-of-day:end -->
 
