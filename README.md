@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/ordinary/events/night-embers-last-quarter.svg" width="750" height="200" alt="A tropical cove under a last quarter moon with palms, a distant island and passing clouds. The driftwood fire has settled into a bed of amber embers.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/events/night-embers-last-quarter.svg" width="750" height="200" alt="A tropical cove under a last quarter moon with pennants on the beach and fireworks above the island. The driftwood fire has settled into a bed of amber embers.">
 </p>
 <!-- time-of-day:end -->
 
