@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/events/golden-hour-flying-fish.svg" width="750" height="200" alt="Golden evening light on a tropical cove with festival pennants for the New Year. Silver flying fish skip across the lagoon, each leaving a tiny splash.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/sunset.svg" width="750" height="200" alt="Sunset over a tropical cove with festival pennants for the New Year.">
 </p>
 <!-- time-of-day:end -->
 
