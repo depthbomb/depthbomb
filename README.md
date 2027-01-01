@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/dawn.svg" width="750" height="200" alt="First light over a tropical cove with pennants on the beach and fireworks above the island.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/sunrise.svg" width="750" height="200" alt="Sunrise over a tropical cove with festival pennants for the New Year.">
 </p>
 <!-- time-of-day:end -->
 
