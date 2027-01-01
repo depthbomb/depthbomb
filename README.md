@@ -1,6 +1,6 @@
 <!-- time-of-day:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/dusk.svg" width="750" height="200" alt="The last glow of dusk over a tropical cove with pennants on the beach and fireworks above the island.">
+  <img src="https://raw.githubusercontent.com/depthbomb/depthbomb/master/assets/beach/new-year/night-last-quarter.svg" width="750" height="200" alt="A tropical cove under a last quarter moon with pennants on the beach and fireworks above the island.">
 </p>
 <!-- time-of-day:end -->
 
